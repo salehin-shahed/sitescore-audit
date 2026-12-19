@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteScore — Free Website Audit &amp; Proposal Generator</title>
+<meta name="description" content="Audit any small-business website in minutes: 25 checks across SEO, speed, trust, conversion and content, a clear score, priority fixes, revenue opportunity and a ready-to-send proposal.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FlowCraft Agency · Free tool</p>
+    <h1>SiteScore <span>Website Audit</span></h1>
+    <p class="sub">Score any small-business website out of 100 in minutes — 25 practical checks,
+      the fixes that matter most, what they could be worth in revenue, and a proposal
+      you can copy and send.</p>
+    <div class="hero-chips">
+      <span>🔎 SEO</span><span>⚡ Speed &amp; mobile</span><span>🛡️ Trust</span>
+      <span>🎯 Conversion</span><span>✍️ Content</span>
+    </div>
+    <div class="samples" id="samples" aria-label="Load a sample audit"></div>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="col-main">
+    <div class="card">
+      <h2>1 · Business profile</h2>
+      <div class="grid2">
+        <label>Business name
+          <input id="f-name" type="text" placeholder="e.g. BrightClean Co." autocomplete="off">
+        </label>
+        <label>Website
+          <input id="f-website" type="text" placeholder="e.g. brightclean.example.com" autocomplete="off">
+        </label>
+        <label>Industry
+          <select id="f-industry"></select>
+        </label>
+        <label>Main goal
+          <select id="f-goal"></select>
+        </label>
+        <label>Monthly website visitors
+          <input id="f-visitors" type="number" min="0" step="10" inputmode="numeric">
+        </label>
+        <label>Average sale / job value ($)
+          <input id="f-avgsale" type="number" min="0" step="5" inputmode="numeric">
+        </label>
+        <label>Current conversion rate (% of visitors who enquire)
+          <input id="f-conversion" type="number" min="0" max="100" step="0.1" inputmode="decimal">
+        </label>
+        <div class="quick">
+          <span>Quick set:</span>
+          <button type="button" class="btn ghost small" id="btn-all-yes">All yes</button>
+          <button type="button" class="btn ghost small" id="btn-all-no">All no</button>
+          <button type="button" class="btn ghost small" id="btn-reset">Reset</button>
+        </div>
+      </div>
+      <p class="hint">Not sure about visitors or conversion? Use your best estimate — the
+        revenue section is a planning guide, not a promise.</p>
+    </div>
+
+    <div class="card">
+      <h2>2 · The 25 checks</h2>
+      <p class="hint">Answer honestly for the business's current website. <strong>Yes</strong> = fully in place,
+        <strong>Partly</strong> = started but weak, <strong>No</strong> = missing, <strong>N/A</strong> = does not apply.</p>
+      <div id="checks"></div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Saved audits</h2>
+      <p class="hint">Save this audit in your browser, then load or compare it later. Nothing leaves your device.</p>
+      <div class="row">
+        <button type="button" class="btn" id="btn-save">Save this audit</button>
+        <button type="button" class="btn ghost" id="btn-print">Print / save report as PDF</button>
+      </div>
+      <div id="saved-list" class="saved-list"></div>
+    </div>
+  </section>
+
+  <aside class="col-side">
+    <div class="card sticky">
+      <h2>Your score</h2>
+      <div class="score-row">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring" role="img" aria-label="Overall score">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-centre"><strong id="score-num">0</strong><span>/ 100</span></div>
+        </div>
+        <div>
+          <p class="grade" id="score-grade">—</p>
+          <p class="verdict" id="score-verdict"></p>
+          <p class="answered" id="score-answered"></p>
+        </div>
+      </div>
+      <canvas id="cat-chart" width="520" height="220" aria-label="Category score chart"></canvas>
+      <div id="cat-bars"></div>
+    </div>
+
+    <div class="card">
+      <h2>Priority fixes</h2>
+      <p class="hint">Biggest score losses first — fix these before anything cosmetic.</p>
+      <ol id="fixes" class="fixes"></ol>
+    </div>
+
+    <div class="card">
+      <h2>Revenue opportunity</h2>
+      <div id="opportunity"></div>
+    </div>
+
+    <div class="card">
+      <h2>Recommended package</h2>
+      <div id="package"></div>
+    </div>
+
+    <div class="card">
+      <h2>Ready-to-send proposal</h2>
+      <textarea id="proposal" rows="16" readonly></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="btn-copy">Copy proposal</button>
+        <span id="copy-note" class="copy-note" role="status"></span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="wrap foot">
+  <p>SiteScore by <strong>Salehin Shahed</strong> · FlowCraft Agency — premium websites for small businesses.
+    Pure HTML, CSS &amp; JavaScript. No sign-up, no tracking; audits are stored only in your browser.
+    Sample businesses are fictional.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
